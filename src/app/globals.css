@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #050608;
+  --bg-section: #0e1116;
+  --bg-card: #151922;
+  --teak: #a8763e;
+  --ambient-glow: #f4e3b1;
+  --marble: #eaeaea;
+  --slate-muted: #7a828a;
+  --gradient-hero: linear-gradient(180deg, #050608 0%, #11141a 50%, #050608 100%);
+  --gradient-teak: linear-gradient(135deg, #a8763e 0%, #d8a268 50%, #a8763e 100%);
+  --gradient-text: linear-gradient(135deg, #eaeaea 0%, #f4e3b1 40%, #d8a268 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html,
+body {
+  background: var(--bg-deep);
+  color: var(--marble);
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  cursor: none;
+}
+
+/* Force native cursor off when custom cursor is active (fine pointers) */
+html.has-custom-cursor,
+html.has-custom-cursor *,
+html.has-custom-cursor *::before,
+html.has-custom-cursor *::after {
+  cursor: none !important;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor *,
+  html.has-custom-cursor *::before,
+  html.has-custom-cursor *::after {
+    cursor: auto !important;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  button {
+    cursor: pointer;
+  }
+}
+
+::selection {
+  background: rgba(168, 118, 62, 0.35);
+  color: var(--marble);
+}
+
+.display-heading {
+  font-family: var(--font-cormorant), serif;
+  font-size: 2.25rem;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+
+@media (min-width: 768px) {
+  .display-heading {
+    font-size: 92px;
+  }
+}
+
+.section-label {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--teak);
+}
+
+.body-subtext {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--slate-muted);
+  line-height: 1.625;
+}
+
+.gradient-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-teak {
+  background: linear-gradient(135deg, #eaeaea 0%, #a8763e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-sanctuary {
+  background: linear-gradient(135deg, #f4e3b1 0%, #a8763e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.light-caustic {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  mix-blend-mode: overlay;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.overlay-enter {
+  animation: overlayIn 0.7s ease forwards;
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.overlay-exit {
+  animation: overlayOut 0.45s ease forwards;
+}
+
+@keyframes overlayOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
